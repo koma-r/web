@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Web-разработка: основы и практика</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2f9 100%);
+            color: #0a1c2f;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* шапка (новое расположение: центрированный блок с акцентом) */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3f 0%, #123e56 100%);
+            border-radius: 2.5rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #d4eaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.8rem auto;
+            opacity: 0.9;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* инструкция — карточки сетка (изменён дизайн) */
+        .howto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .howto-item {
+            background: white;
+            padding: 1.2rem 1rem;
+            border-radius: 1.8rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf7;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .howto-item:hover {
+            transform: translateY(-4px);
+            border-color: #bdd3e8;
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .howto-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .howto-item h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        /* основной контент: теория слева, прогресс и помощник справа (новое расположение) */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* левая колонка — теория + задания */
+        .theory-section {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e9f0f5;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 5px solid #1e6f5c;
+            padding-left: 1rem;
+        }
+
+        .topic-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid #e2edf2;
+            padding-bottom: 1rem;
+        }
+
+        .topic-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e4a5f;
+        }
+
+        .topic-btn.active {
+            background: #1e6f5c;
+            color: white;
+            box-shadow: 0 4px 10px rgba(30,111,92,0.3);
+        }
+
+        .theory-content {
+            background: #fafdff;
+            padding: 1.4rem;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #eef3fc;
+            min-height: 200px;
+        }
+
+        .theory-text h3 {
+            margin-bottom: 0.8rem;
+            color: #1e6f5c;
+        }
+
+        .theory-text p, .theory-text ul {
+            margin-bottom: 0.75rem;
+        }
+
+        .tasks-block {
+            margin-top: 0.5rem;
+        }
+
+        .task-card {
+            background: #fefdf8;
+            border-left: 4px solid #2c9c84;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-title {
+            font-weight: 700;
+        }
+
+        .task-status {
+            font-size: 0.75rem;
+            background: #eef2ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .task-status.done {
+            background: #d1fae5;
+            color: #0e6b4a;
+        }
+
+        button.small-btn {
+            margin-top: 0.7rem;
+            background: #eef2ff;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button.small-btn:hover {
+            background: #dee5fc;
+        }
+
+        /* правая колонка */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .progress-card, .assistant-card, .crossword-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.4rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e5eff5;
+        }
+
+        .progress-bar-bg {
+            background: #e9ecef;
+            border-radius: 20px;
+            height: 12px;
+            margin: 0.8rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #2c9c84;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .assistant-chat {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 0.7rem;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 40px;
+            border: 1px solid #cbdde9;
+            font-size: 0.85rem;
+        }
+
+        .crossword-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .cross-cell {
+            aspect-ratio: 1 / 1;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #e0edf5;
+        }
+
+        .cross-cell.selected {
+            background: #c7e9e0;
+            border: 2px solid #1e6f5c;
+        }
+
+        .crossword-clue {
+            font-size: 0.75rem;
+            margin-top: 10px;
+            background: #f3f7fb;
+            padding: 8px;
+            border-radius: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #4c6a7c;
+        }
+
+        @media (max-width: 800px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Герой с новым именем и описанием -->
+    <div class="hero">
+        <div class="hero-badge">✨ интерактивный курс</div>
+        <h1>Web-разработка: основы и практика</h1>
+        <p>От HTML-верстки до адаптивного дизайна. Теория, упражнения и интеллектуальный помощник для начинающих веб-разработчиков.</p>
+        <div class="stats-row">
+            <div class="stat-card">📘 3 темы</div>
+            <div class="stat-card">🧩 9 заданий</div>
+            <div class="stat-card">🤖 AI-ассистент</div>
+            <div class="stat-card">🎯 Кроссворд</div>
+        </div>
+    </div>
+
+    <!-- Как работать (новый дизайн) -->
+    <div class="howto-grid">
+        <div class="howto-item"><div class="howto-emoji">📖</div><h3>1. Изучите теорию</h3><div>Выберите одну из трёх тем</div></div>
+        <div class="howto-item"><div class="howto-emoji">💻</div><h3>2. Выполните задания</h3><div>Отмечайте выполненные задачи</div></div>
+        <div class="howto-item"><div class="howto-emoji">🤝</div><h3>3. Помощник подскажет</h3><div>Задайте вопрос по коду или термину</div></div>
+        <div class="howto-item"><div class="howto-emoji">🧩</div><h3>4. Разгадайте кроссворд</h3><div>Закрепите терминологию</div></div>
+    </div>
+
+    <!-- Двухколоночная структура: теория+задания слева, прогресс+помощник+кроссворд справа -->
+    <div class="two-columns">
+        <!-- Левая колонка: теория и задания -->
+        <div class="theory-section">
+            <div class="section-title">📚 Материалы курса</div>
+            <div class="topic-buttons" id="topicButtons">
+                <button data-topic="0" class="topic-btn active">HTML-основы</button>
+                <button data-topic="1" class="topic-btn">CSS-стилизация</button>
+                <button data-topic="2" class="topic-btn">Адаптивный дизайн</button>
+            </div>
+            <div class="theory-content" id="theoryContent">
+                <!-- динамическая теория -->
+            </div>
+            <div class="tasks-block" id="tasksContainer">
+                <!-- динамические задания -->
+            </div>
+        </div>
+
+        <!-- Правая колонка: прогресс, помощник, кроссворд -->
+        <div class="right-panel">
+            <div class="progress-card">
+                <h3>📊 Мой прогресс</h3>
+                <div>Теория изучена: <span id="theoryProgress">0</span>%</div>
+                <div class="progress-bar-bg"><div class="progress-fill" id="theoryFill" style="width:0%"></div></div>
+                <div>Задания выполнены: <span id="tasksProgress">0</span>%</div>
+                <div class="progress-bar-bg"><div class="progress-fill" id="tasksFill" style="width:0%"></div></div>
+                <div style="margin-top: 8px; font-weight: 600;">Общий прогресс: <span id="totalProgress">0</span>%</div>
+                <div style="font-size:0.7rem; margin-top:8px;">✅ Сохраняется автоматически</div>
+            </div>
+
+            <div class="assistant-card">
+                <h3>🤖 Умный помощник (по web)</h3>
+                <div class="assistant-chat" id="chatHistory">
+                    <div class="chat-message">👋 Привет! Спроси меня о HTML, CSS или адаптивной вёрстке.</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Например: что такое flexbox?">
+                    <button id="sendChatBtn" style="background:#1e6f5c; border:none; color:white; padding:0 1rem; border-radius:40px;">→</button>
+                </div>
+            </div>
+
+            <div class="crossword-card">
+                <h3>🧩 Веб-кроссворд</h3>
+                <div class="crossword-grid" id="crossGrid"></div>
+                <div class="crossword-clue" id="crossClue">Кликни на клетку, чтобы увидеть вопрос</div>
+                <button id="resetCrossBtn" class="small-btn" style="margin-top:10px; width:100%;">🔄 Сбросить кроссворд</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        🌐 Интерактивный ресурс по веб-разработке • теория → практика → проверка знаний
+    </div>
+</div>
+
+<script>
+    // ----- Данные курса (замена теории и заданий) -----
+    const topics = [
+        {
+            name: "HTML-основы",
+            theory: "<h3>📄 Структура HTML-документа</h3><p>HTML (HyperText Markup Language) — язык разметки. Любой документ начинается с <code>&lt;!DOCTYPE html&gt;</code>, содержит <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (метаданные) и <code>&lt;body&gt;</code> (видимое содержимое). Основные теги: заголовки h1-h6, параграфы p, списки ul/ol, ссылки a, изображения img.</p><p>✨ Важно: семантическая разметка улучшает доступность и SEO.</p>",
+            tasks: [
+                { text: "📝 Создать базовую HTML-структуру с DOCTYPE, html, head, body", done: false },
+                { text: "🔗 Добавить ссылку на внешний сайт с атрибутом target='_blank'", done: false },
+                { text: "🖼️ Вставить изображение с альтернативным текстом", done: false }
+            ]
+        },
+        {
+            name: "CSS-стилизация",
+            theory: "<h3>🎨 Каскадные таблицы стилей</h3><p>CSS отвечает за внешний вид. Способы подключения: inline, внутренний (style), внешний файл. Селекторы: по тегу, классу (.class), id (#id). Основные свойства: color, background, margin, padding, border, font-size. Flexbox — мощный инструмент для раскладки.</p><p>💡 Пример: <code>display: flex; justify-content: center;</code> выравнивает элементы по центру.</p>",
+            tasks: [
+                { text: "🎨 Написать CSS-правило, которое делает фон страницы светло-серым", done: false },
+                { text: "📏 Применить flexbox для центрирования div внутри родителя", done: false },
+                { text: "✏️ Изменить цвет ссылок при наведении (hover)", done: false }
+            ]
+        },
+        {
+            name: "Адаптивный дизайн",
+            theory: "<h3>📱 Медиазапросы и резиновая верстка</h3><p>Адаптивность достигается с помощью медиазапросов (@media), относительных единиц (%, vw, vh) и гибких сеток. Популярные брейкпоинты: 768px, 1024px. Mobile first — подход, когда стили сначала пишутся для мобильных, затем расширяются.</p><p>🔍 Пример: <code>@media (max-width: 600px) { body { font-size: 14px; } }</code></p>",
+            tasks: [
+                { text: "📱 Написать медиазапрос для экранов до 768px, меняющий цвет фона", done: false },
+                { text: "🌊 Использовать относительную ширину (width: 100%) для изображения", done: false },
+                { text: "🧩 Создать grid-сетку, которая на мобильных становится в один столбец", done: false }
+            ]
+        }
+    ];
+
+    let currentTopic = 0;          // индекс активной темы
+    let theoryReadStatus = [false, false, false];
+    let tasksData = [];            // будем хранить копии заданий из topics, но с флагом done
+
+    function initTasksData() {
+        tasksData = topics.map(topic => topic.tasks.map(t => ({ text: t.text, done: t.done })));
+    }
+
+    // сохранение в localStorage
+    function saveProgress() {
+        localStorage.setItem('web_theoryRead', JSON.stringify(theoryReadStatus));
+        localStorage.setItem('web_tasksData', JSON.stringify(tasksData));
+    }
+
+    function loadProgress() {
+        const savedTheory = localStorage.getItem('web_theoryRead');
+        if(savedTheory) theoryReadStatus = JSON.parse(savedTheory);
+        const savedTasks = localStorage.getItem('web_tasksData');
+        if(savedTasks) tasksData = JSON.parse(savedTasks);
+        else initTasksData();
+    }
+
+    function updateProgressUI() {
+        let theoryPercent = (theoryReadStatus.filter(v => v === true).length / topics.length) * 100;
+        let totalTasksCount = tasksData.reduce((acc, tArr) => acc + tArr.length, 0);
+        let doneTasksCount = tasksData.reduce((acc, tArr) => acc + tArr.filter(t => t.done).length, 0);
+        let tasksPercent = totalTasksCount === 0 ? 0 : (doneTasksCount / totalTasksCount) * 100;
+        let totalPercent = (theoryPercent + tasksPercent) / 2;
+
+        document.getElementById('theoryProgress').innerText = Math.round(theoryPercent);
+        document.getElementById('tasksProgress').innerText = Math.round(tasksPercent);
+        document.getElementById('totalProgress').innerText = Math.round(totalPercent);
+        document.getElementById('theoryFill').style.width = theoryPercent + '%';
+        document.getElementById('tasksFill').style.width = tasksPercent + '%';
+    }
+
+    // отрисовка теории и заданий
+    function renderTheoryAndTasks() {
+        const topic = topics[currentTopic];
+        document.getElementById('theoryContent').innerHTML = `<div class="theory-text">${topic.theory}</div>`;
+        // кнопка "Отметить теорию прочитанной"
+        if(!theoryReadStatus[currentTopic]) {
+            const markBtn = document.createElement('button');
+            markBtn.className = 'small-btn';
+            markBtn.style.marginTop = '12px';
+            markBtn.innerText = '✅ Отметить теорию прочитанной';
+            markBtn.onclick = () => {
+                theoryReadStatus[currentTopic] = true;
+                saveProgress();
+                renderTheoryAndTasks();
+                updateProgressUI();
+            };
+            document.getElementById('theoryContent').appendChild(markBtn);
+        } else {
+            const readSpan = document.createElement('div');
+            readSpan.style.marginTop = '12px';
+            readSpan.style.color = '#1e6f5c';
+            readSpan.innerHTML = '✔️ Теория изучена';
+            document.getElementById('theoryContent').appendChild(readSpan);
+        }
+
+        // задания
+        const tasksContainer = document.getElementById('tasksContainer');
+        tasksContainer.innerHTML = `<div class="section-title" style="margin-top:0;">🧩 Практические задания</div>`;
+        const currentTasks = tasksData[currentTopic];
+        currentTasks.forEach((task, idx) => {
+            const taskDiv = document.createElement('div');
+            taskDiv.className = 'task-card';
+            taskDiv.innerHTML = `
+                <div class="task-header">
+                    <span class="task-title">Задание ${idx+1}: ${task.text}</span>
+                    <span class="task-status ${task.done ? 'done' : ''}">${task.done ? '✓ выполнено' : '○ не выполнено'}</span>
+                </div>
+            `;
+            if(!task.done) {
+                const completeBtn = document.createElement('button');
+                completeBtn.className = 'small-btn';
+                completeBtn.innerText = 'Выполнить ✓';
+                completeBtn.onclick = () => {
+                    tasksData[currentTopic][idx].done = true;
+                    saveProgress();
+                    renderTheoryAndTasks();
+                    updateProgressUI();
+                };
+                taskDiv.appendChild(completeBtn);
+            }
+            tasksContainer.appendChild(taskDiv);
+        });
+    }
+
+    function switchTopic(index) {
+        currentTopic = index;
+        document.querySelectorAll('.topic-btn').forEach((btn, i) => {
+            if(i == index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        renderTheoryAndTasks();
+        updateProgressUI();
+    }
+
+    // ----- Чат-помощник (умный) -----
+    const chatHistoryDiv = document.getElementById('chatHistory');
+    const chatInput = document.getElementById('chatInput');
+    function addChatMessage(sender, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-message';
+        msgDiv.innerHTML = `<strong>${sender === 'user' ? '👤 Вы' : '🤖 Помощник'}:</strong> ${text}`;
+        chatHistoryDiv.appendChild(msgDiv);
+        chatHistoryDiv.scrollTop = chatHistoryDiv.scrollHeight;
+    }
+    function getBotAnswer(question) {
+        const q = question.toLowerCase();
+        if(q.includes('html') && (q.includes('структура') || q.includes('тег'))) return "HTML документ начинается с <!DOCTYPE html>, затем <html>, <head> и <body>. Основные теги: div, p, a, img, ul и др.";
+        if(q.includes('css') && q.includes('flexbox')) return "Flexbox — это модель раскладки во CSS. Свойства: display: flex, justify-content, align-items. Например, для центрирования: display: flex; justify-content: center; align-items: center;";
+        if(q.includes('медиазапрос') || q.includes('адаптив')) return "Медиазапросы пишутся через @media. Пример: @media (max-width: 768px) { .container { flex-direction: column; } }";
+        if(q.includes('задание') || q.includes('как выполнить')) return "Выберите тему, изучите теорию и нажмите 'Выполнить' под заданием. Прогресс сохраняется!";
+        return "Постарайтесь изучить теорию по теме, затем выполните задания. Если нужно — уточните вопрос про HTML, CSS или адаптивность!";
+    }
+    document.getElementById('sendChatBtn').onclick = () => {
+        const msg = chatInput.value.trim();
+        if(!msg) return;
+        addChatMessage('user', msg);
+        const reply = getBotAnswer(msg);
+        addChatMessage('bot', reply);
+        chatInput.value = '';
+    };
+    chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') document.getElementById('sendChatBtn').click(); });
+
+    // ----- Кроссворд (замена тематики: веб-термины) -----
+    const crosswordData = {
+        words: ["HTML", "CSS", "FLEX", "GRID", "MEDIA"],
+        clues: [
+            "Язык разметки веб-страниц (4 буквы)",
+            "Каскадные таблицы стилей (3 буквы)",
+            "Модель раскладки, упрощающая выравнивание (4 буквы)",
+            "Система компоновки на основе строк и столбцов (4 буквы)",
+            "Правило для адаптивности, начинается с @ (5 букв)"
+        ],
+        solution: [['H','T','M','L'], ['C','S','S',''], ['F','L','E','X'], ['G','R','I','D'], ['M','E','D','I','A']]
+    };
+    let crossState = [];
+    function initCrossword() {
+        crossState = crosswordData.solution.map(row => row.map(cell => cell === '' ? '' : ''));
+        renderCrossword();
+    }
+    function renderCrossword() {
+        const gridDiv = document.getElementById('crossGrid');
+        gridDiv.innerHTML = '';
+        for(let i=0; i<crossState.length; i++) {
+            for(let j=0; j<crossState[i].length; j++) {
+                const cell = document.createElement('div');
+                cell.className = 'cross-cell';
+                if(crosswordData.solution[i][j] === '') {
+                    cell.style.background = '#eef2f0';
+                    cell.style.border = '1px dashed #bdd3c8';
+                    cell.innerText = ' ';
+                    cell.style.cursor = 'default';
+                } else {
+                    cell.innerText = crossState[i][j].toUpperCase();
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.onclick = () => selectCell(i,j);
+                }
+                gridDiv.appendChild(cell);
+            }
+        }
+    }
+    let selectedCell = null;
+    function selectCell(row, col) {
+        if(selectedCell) {
+            document.querySelectorAll('.cross-cell').forEach(c => c.classList.remove('selected'));
+        }
+        selectedCell = {row, col};
+        const cellDiv = document.querySelector(`.cross-cell[data-row='${row}'][data-col='${col}']`);
+        if(cellDiv) cellDiv.classList.add('selected');
+        let wordIndex = row;
+        const clueText = crosswordData.clues[wordIndex] || "Термин из веб-разработки";
+        document.getElementById('crossClue').innerHTML = `❓ Подсказка: ${clueText}<br><input type="text" id="crossInput" placeholder="Введите букву" style="margin-top:6px; width:80px;"><button id="submitLetter" style="margin-left:8px;">OK</button>`;
+        const inp = document.getElementById('crossInput');
+        const btn = document.getElementById('submitLetter');
+        const submitHandler = () => {
+            let letter = inp.value.trim().toUpperCase();
+            if(letter.length === 1) {
+                crossState[row][col] = letter;
+                saveCrossword();
+                renderCrossword();
+                document.getElementById('crossClue').innerHTML = `✅ Буква добавлена! ${crosswordData.clues[row]}`;
+                selectedCell = null;
+            } else {
+                alert("Введите одну букву");
+            }
+        };
+        btn.onclick = submitHandler;
+        inp.onkeypress = (e) => { if(e.key === 'Enter') submitHandler(); };
+    }
+    function saveCrossword() { localStorage.setItem('web_crossState', JSON.stringify(crossState)); }
+    function loadCrossword() {
+        const saved = localStorage.getItem('web_crossState');
+        if(saved) crossState = JSON.parse(saved);
+        else initCrossword();
+        renderCrossword();
+    }
+    document.getElementById('resetCrossBtn').onclick = () => {
+        initCrossword();
+        saveCrossword();
+        renderCrossword();
+        document.getElementById('crossClue').innerHTML = "Кликни на клетку, чтобы увидеть вопрос";
+        selectedCell = null;
+    };
+
+    // инициализация
+    loadProgress();
+    if(!tasksData.length) initTasksData();
+    loadCrossword();
+    switchTopic(0);
+    updateProgressUI();
+    // привязка кнопок тем
+    document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+        btn.onclick = () => switchTopic(idx);
+    });
+</script>
+</body>
+</html>
